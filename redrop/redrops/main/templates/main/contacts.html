@@ -1,0 +1,15 @@
+<!-- main/templates/main/contacts.html -->
+{% extends 'main/base.html' %}
+
+{% block title %}Контакты — ReDrop{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Наши контакты</h1>
+    {% if contact %}
+        <p>Телефон: {{ contact.name_phone }}</p>
+        <p>Telegram: {{ contact.name_telegram }}</p>
+        <p>Почта: {{ contact.name_mail }}</p>
+    {% endif %}
+</div>
+{% endblock %}

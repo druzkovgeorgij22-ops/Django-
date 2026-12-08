@@ -1,0 +1,69 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ product.name }} — ReDrop{% endblock %}
+
+{% block content %}
+<main class="container main-content">
+    <div class="breadcrumbs detail-breadcrumbs">
+        <a href="{% url 'home' %}">Главная</a> »
+        <a href="{% url 'home' %}">Каталог</a> »
+        <span>{{ product.name }}</span>
+    </div>
+
+    <div class="product-detail">
+        <!-- Левая колонка: фото -->
+        <div class="detail-img-wrap">
+            <span class="discount-badge">-20%</span>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">Нет фото</div>
+            {% endif %}
+        </div>
+
+        <!-- Правая колонка: информация -->
+        <div class="detail-info">
+            <h1 class="detail-title">{{ product.name }}</h1>
+
+            <div class="detail-price">{{ product.price }} ₽</div>
+
+            <div class="detail-stock">
+                {% if product.quantity > 0 %}
+                    <span class="in-stock">
+                        <i class="fa-solid fa-check"></i> В наличии: {{ product.quantity }} шт.
+                    </span>
+                {% else %}
+                    <span class="out-of-stock">
+                        <i class="fa-solid fa-xmark"></i> Нет в наличии
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="detail-actions">
+                {% if product.quantity == 0 %}
+                    <button class="btn-cart" disabled>
+                        <i class="fa-solid fa-basket-shopping"></i> Нет в наличии
+                    </button>
+                {% else %}
+                    <a href="{% url 'cart_to_add' product.id %}" class="btn-cart">
+                        <i class="fa-solid fa-basket-shopping"></i> Добавить в корзину
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'add_save' product.id %}" class="btn-wishlist-large" title="В избранное">
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+            </div>
+
+            <div class="detail-meta">
+                <p><strong>Доставка:</strong> по всей России (СДЭК / Почта)</p>
+                <p><strong>Оплата:</strong> картой на сайте или при получении</p>
+            </div>
+
+            <a href="{% url 'home' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Вернуться в каталог
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

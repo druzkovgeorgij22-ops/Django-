@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ReDrop{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/file.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="{% url 'home' %}" class="logo">ReDrop</a>
+
+            <div class="header-center">
+    <div class="header-contacts">
+        <span><i class="fa-solid fa-phone"></i> {{ contact.name_phone|default:"+7 (999) 000-00-00" }}</span>
+        <span><i class="fa-regular fa-envelope"></i> {{ contact.name_mail|default:"info@redrop.ru" }}</span>
+    </div>
+    <form class="search-form" method="GET" action="{% url 'home' %}">
+        <input type="text" name="q" placeholder="Поиск...">
+        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+</div>
+
+            <div class="header-actions">
+                <a href="#" class="action-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Вход<br>Регистрация</span>
+                </a>
+                <a href="{% url 'save' %}" class="action-item">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Список<br>желаний</span>
+                    <span class="badge">0</span>
+                </a>
+                <a href="{% url 'cart' %}" class="action-item cart-link">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span>Корзина<br>0 ₽</span>
+                    <span class="badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- БИРЮЗОВОЕ МЕНЮ -->
+    <nav class="main-nav">
+        <div class="container nav-inner">
+            <a href="{% url 'category' 2 %}" class="nav-link {% if category.id == 2 %}active{% endif %}">ЖЕНСКОЕ</a>
+            <a href="{% url 'category' 1 %}" class="nav-link {% if category.id == 1 %}active{% endif %}">МУЖСКОЕ</a>
+            <a href="{% url 'category' 3 %}" class="nav-link {% if category.id == 3 %}active{% endif %}">НОВИНКИ</a>
+            <a href="{% url 'category' 4 %}" class="nav-link {% if category.id == 4 %}active{% endif %}">РАСПРОДАЖА</a>
+            <a href="#" class="nav-link">ОТЗЫВЫ</a>
+            <a href="{% url 'contactss' %}" class="nav-link">КОНТАКТЫ</a>
+        </div>
+    </nav>
+
+    <!-- СЮДА ПОДСТАВЛЯЕТСЯ КОНТЕНТ КАЖДОЙ СТРАНИЦЫ -->
+    {% block content %}{% endblock %}
+
+</body>
+</html>

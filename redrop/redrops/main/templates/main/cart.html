@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Корзина — ReDrop{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="cart-header">
+        <h1>Корзина</h1>
+        <a href="{% url 'home' %}" class="back-link">← Вернуться в каталог</a>
+    </header>
+
+    {% if cart_items %}
+        <div class="cart-layout">
+            <div class="cart-list">
+                {% for item in cart_items %}
+                    <a href="{% url 'delete_cart' item.product.id %}" class="delete-btn">Удалить</a>
+                    <div class="cart-card">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-img">
+                        {% else %}
+                            <div class="cart-img-empty">Нет фото</div>
+                        {% endif %}
+
+                        <div class="cart-info">
+                            <h3 class="cart-title">{{ item.product.name }}</h3>
+                            <p class="cart-unit-price">{{ item.product.price }} ₽ / шт.</p>
+                        </div>
+
+                        <div class="cart-qty">
+                            <a href="{% url 'botton_odd' item.product.id %}" class="qty-btn">-</a>
+                            <span>{{ item.quantity }} шт.</span>
+                            <a href="{% url 'botton_add' item.product.id %}" class="qty-btn">+</a>
+                        </div>
+
+                        <div class="cart-subtotal">
+                            <strong>{{ item.item_total }} ₽</strong>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <aside class="cart-summary">
+                <h2>Ваш заказ</h2>
+                <div class="summary-row">
+                    <span>Итого к оплате:</span>
+                    <span class="total-amount">{{ total_price }} ₽</span>
+                </div>
+                <button type="button" class="checkout-btn">Оформить заказ</button>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-cart">
+            <h2>В корзине пока пусто</h2>
+            <p>Добавьте вещи из каталога, чтобы оформить заказ.</p>
+            <a href="{% url 'home' %}" class="checkout-btn">Перейти к покупкам</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
